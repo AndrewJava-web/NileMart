@@ -1,6 +1,7 @@
 package org.route.nilemartspringboot.service;
 
 
+import org.jspecify.annotations.Nullable;
 import org.route.nilemartspringboot.exception.CategoryNotFoundException;
 import org.route.nilemartspringboot.model.Category;
 import org.route.nilemartspringboot.repository.category.CategoryRepository;
@@ -30,5 +31,10 @@ public class CategoryService {
 
     public void deleteCategory(String id) {
         categoryRepository.delete(id);
+    }
+
+
+    public @Nullable Object getNamesBySlug() {
+        return null;
     }
 }

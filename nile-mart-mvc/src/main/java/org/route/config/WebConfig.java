@@ -10,7 +10,7 @@ import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 
 @Configuration
-@ComponentScan("org.route")
+@ComponentScan({"org.route.controller", "org.route.service", "org.route.repository"})
 @EnableWebMvc
 public class WebConfig {
 

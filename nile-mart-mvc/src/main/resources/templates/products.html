@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Nile-Mart</title>
-
+    <title>Nile-Mart - Products</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -13,6 +12,17 @@
 
         h1 {
             color: #333;
+        }
+
+        nav {
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
         }
 
         table {
@@ -40,6 +50,13 @@
 
 <body>
 
+<!-- القائمة العلوية المشتركة -->
+<nav>
+    <a href="/products">Products</a> |
+    <a href="/categories">Categories</a> |
+    <a href="/brands">Brands</a>
+</nav>
+
 <h1>Available Products</h1>
 
 <table>
@@ -50,6 +67,7 @@
         <th>Price</th>
         <th>Stock</th>
         <th>Category</th>
+        <th>Brand</th>
     </tr>
     </thead>
 
@@ -59,9 +77,11 @@
         <td th:text="${product.name}"></td>
         <td th:text="${product.price}"></td>
         <td th:text="${product.inStock}"></td>
-        <td th:text="${product.category}"></td>
+        <td th:text="${categoryNames[product.category]}"></td>
+        <td th:text="${product.brandSlug != null and brandNames[product.brandSlug] != null} ? ${brandNames[product.brandSlug]} : '—'"></td>
     </tr>
     </tbody>
 </table>
+
 </body>
-</html>
+<html>

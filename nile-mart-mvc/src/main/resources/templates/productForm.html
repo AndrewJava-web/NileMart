@@ -21,6 +21,16 @@
 </form>
 <a  th:href="@{/products}">Back to products</a>
 
+<select th:field="*{category}">
+    <option value="">— Select category —</option>
+    <option th:each="c : ${categories}" th:value="${c.slug}" th:text="${c.name}"></option>
+</select>
+<span th:if="${#fields.hasErrors('category')}" th:errors="*{category}" style="color:red"></span>
 
+<select th:field="*{brandSlug}">
+    <option value="">No brand</option>
+    <option th:each="b : ${brands}" th:value="${b.slug}" th:text="${b.name}"></option>
+</select>
+<span th:if="${#fields.hasErrors('brandSlug')}" th:errors="*{brandSlug}" style="color:red"></span>
 </body>
 </html>
